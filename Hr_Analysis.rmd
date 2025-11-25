@@ -1,0 +1,169 @@
+---
+title: "HR Analytics Report"
+author: "Bhuvan P S"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+<!-- lintr-disable-file -->
+
+# HR Analytics: Employee Attrition Analysis
+
+## 1. Setup and Library Loading
+
+```{r setup, include=TRUE, message=FALSE, warning=FALSE}
+library(dplyr) # For data manipulation and transformation
+library(ggplot2) # For creating visualizations and plots
+library(lubridate) # For handling date and time operations
+
+# Set global options for better output formatting
+options(scipen = 999) # Disable scientific notation
+```
+
+## 2. Data Loading and Initial Exploration
+
+```{r load_data, message=FALSE, warning=FALSE}
+# Load the HR dataset from CSV file
+data <- read.csv("dataset.csv")
+
+# Display the first few rows to understand the data structure
+cat("Dataset Preview:\n")
+head(data)
+
+# Display basic information about the dataset
+cat("\n\nDataset Dimensions:\n")
+cat("Number of rows:", nrow(data), "\n")
+cat("Number of columns:", ncol(data), "\n")
+
+# Show column names and data types
+cat("\n\nDataset Structure:\n")
+str(data)
+```
+
+## 3. Data Summary and Quality Check
+
+```{r data_summary}
+# Generate summary statistics for all variables
+# This helps identify data ranges, missing values, and potential outliers
+cat("Summary Statistics:\n")
+summary(data)
+
+# Check for missing values in each column
+cat("\n\nMissing Values Check:\n")
+missing_counts <- colSums(is.na(data))
+if (sum(missing_counts) == 0) {
+    cat("No missing values found in the dataset.\n")
+} else {
+    print(missing_counts[missing_counts > 0])
+}
+
+# Check for duplicate employee records
+cat("\n\nDuplicate Records Check:\n")
+duplicate_count <- sum(duplicated(data$EmpID))
+cat("Number of duplicate employee IDs:", duplicate_count, "\n")
+```
+
+## 4. Data Cleaning and Preparation
+
+```{r data_cleaning}
+# Display all column names to understand available variables
+cat("Available Columns in Dataset:\n")
+print(colnames(data))
+
+# Recheck total missing values across the entire dataset
+cat("\n\nTotal Missing Values:", sum(is.na(data)), "\n")
+
+# Remove rows with missing values if any exist
+# This ensures clean data for analysis and modeling
+if (sum(is.na(data)) > 0) {
+    cat("Removing rows with missing values...\n")
+    data <- na.omit(data)
+    cat("Cleaned dataset now has", nrow(data), "rows\n")
+} else {
+    cat("No missing values to remove.\n")
+}
+```
+
+## 5. Exploratory Data Analysis (EDA)
+
+### 5.1 Gender Distribution Analysis
+
+```{r gender_analysis, fig.width=8, fig.height=6}
+# Calculate gender distribution with counts and percentages
+# This helps understand workforce composition by gender
+gender_distribution <- data %>%
+    group_by(Gender) %>%
+    summarise(Count = n()) %>%
+    mutate(Percentage = round(Count / sum(Count) * 100, 1))
+
+# Display the gender distribution table
+cat("Gender Distribution Summary:\n")
+print(gender_distribution)
+
+# Create a pie chart to visualize gender distribution
+# Using coord_polar to transform bar chart into pie chart
+ggplot(gender_distribution, aes(x = "", y = Percentage, fill = Gender)) +
+    geom_bar(width = 1, stat = "identity") +
+    coord_polar("y", start = 0) +
+    theme_void() +
+    geom_text(
+        aes(label = paste0(Percentage, "%")),
+        position = position_stack(vjust = 0.5),
+        size = 5
+    ) +
+    labs(title = "Gender Distribution of Employees") +
+    scale_fill_brewer(palette = "Set3") +
+    theme(
+        plot.title = element_text(hjust = 0.5, size = 14, face = "bold"),
+        legend.position = "right"
+    )
+```
+```{r}
+ggplot(data, aes(
+    x = factor(Education, levels = c(1, 2, 3, 4, 5)),
+    fill = factor(Education)
+)) +
+    geom_bar() +
+    labs(
+        title = "Distribution of Education Levels",
+        x = "Education Level",
+        y = "Number of Employees",
+        fill = "Education Level"
+    ) +
+    scale_x_discrete(labels = c(
+        "1" = "Below College", "2" = "College", "3" = "Bachelor",
+        "4" = "Master", "5" = "Doctor"
+    ))
+```
+```{r}
+ggplot(data, aes(x = Age)) +
+    geom_histogram(binwidth = 5, fill = "green", color = "black") +
+    labs(
+        title = "Age Distribution of Employees",
+        x = "Age",
+        y = "Count"
+    )
+```
+```{r}
+ggplot(data, aes(x = MonthlyIncome)) +
+    geom_histogram(binwidth = 1000, fill = "purple", color = "black") +
+    labs(
+        title = "Distribution of Monthly Income",
+        x = "Monthly Income",
+        y = "Count"
+    )
+```
+
+```{r}
+ggplot(data, aes(x = Department, fill = Gender)) +
+    geom_bar(position = "fill") +
+    scale_y_continuous(labels = scales::percent) +
+    labs(
+        title = "Gender Distribution by Department",
+        x = "Department",
+        y = "Percentage",
+        fill = "Gender"
+    ) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+

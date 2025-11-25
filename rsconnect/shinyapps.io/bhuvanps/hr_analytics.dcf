@@ -1,0 +1,10 @@
+name: hr_analytics
+title:
+username: bhuvanps
+account: bhuvanps
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 16164752
+bundleId: 11229981
+url: https://bhuvanps.shinyapps.io/hr_analytics/
+version: 1
