@@ -1,18 +1,18 @@
-# HR Analytics Project
+# Advanced HR Analytics Dashboard
 
 ## Overview
 
-This project provides a comprehensive suite of tools for analyzing employee attrition, performance, and demographics. It includes an interactive Shiny dashboard for real-time insights and an R Markdown report for detailed exploratory analysis.
+This project provides a comprehensive suite of tools for analyzing employee attrition, performance, and demographics. It features an enterprise-grade interactive Shiny dashboard for real-time insights and predictive modeling, alongside an R Markdown report for detailed exploratory analysis.
 
 ## Files
 
-- **`HR_Dashboard.r`**: The main R Shiny application. Features predictive analytics, interactive visualizations, and department-level insights.
-- **`Hr_Analysis.rmd`**: R Markdown file for generating a static analysis report (`Hr_Analysis.html`).
+- **`app.r`**: The main R Shiny application. Features predictive analytics, interactive visualizations, and department-level insights.
+- **`Hr_Analysis.rmd`**: R Markdown file for generating a static analysis report (`Hr_Analysis.html` / `Hr_Analysis.pdf`).
 - **`dataset.csv`**: The source dataset containing employee records.
 
 ## Features
 
-### 📊 Interactive Dashboard (`HR_Dashboard.r`)
+### 📊 Interactive Dashboard (`app.r`)
 
 - **Executive Summary**: Real-time KPIs (Attrition Rate, Satisfaction, Cost) and trend analysis.
 - **Predictive Analytics**: AI-driven risk scoring to identify employees at risk of leaving.
@@ -44,10 +44,10 @@ install.packages(c(
 
 ### Running the Dashboard
 
-Open `HR_Dashboard.r` in RStudio and click **Run App**, or execute the following command in your R console:
+Open `app.r` in RStudio and click **Run App**, or execute the following command in your R console:
 
 ```r
-shiny::runApp("HR_Dashboard.r")
+shiny::runApp("app.r")
 ```
 
 ### Generating the Report
